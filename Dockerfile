@@ -7,6 +7,7 @@ RUN npm install --omit=dev --no-audit --no-fund
 
 COPY sql ./sql
 COPY data ./data
+COPY public ./public
 COPY src ./src
 COPY scripts ./scripts
 

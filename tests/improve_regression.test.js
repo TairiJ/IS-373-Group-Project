@@ -80,16 +80,20 @@ test('IS-373 Improve Stage Regression Checks: URL Fragment Canonicalization & Di
     assert.equal(chunk.deepLink, 'https://github.com/pgvector/pgvector#querying');
   });
 
-  await t.test('Improve Regression 3: GET / serves non-technical plain-English UI with clear navigation and Source Proof panel', async () => {
+  await t.test('Improve Regression 3: GET / and /portfolio/ serve the Archive 3D Scrollytelling UI and its assets', async () => {
     const homeResp = await fetch(`${baseUrl}/`);
     assert.equal(homeResp.status, 200);
     const html = await homeResp.text();
-    assert.match(html, /Verified Knowledge Hub/);
-    assert.match(html, /Ask a Question/);
-    assert.match(html, /Source Library/);
-    assert.match(html, /Add Source/);
-    assert.match(html, /Source Proof &amp;|Source Proof & Approval/);
-    assert.match(html, /Smart Meaning Search/);
+    assert.match(html, /Archive — A Museum of Living Knowledge/);
+    assert.match(html, /<div id="root"><\/div>/);
+
+    const scriptMatch = html.match(/src="(\/assets\/[^"]+\.js)"/);
+    assert.ok(scriptMatch, 'Expected built JS asset reference in index.html');
+    const assetResp = await fetch(`${baseUrl}${scriptMatch[1]}`);
+    assert.equal(assetResp.status, 200);
+
+    const portfolioResp = await fetch(`${baseUrl}/portfolio/`);
+    assert.equal(portfolioResp.status, 200);
   });
 });
 
